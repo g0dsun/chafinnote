@@ -1,0 +1,22 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+  <title>{{ site.name }}</title>
+  <link>{{ site.url }}/</link>
+  <description>{{ site.description }}</description>
+  <language>ko-KR</language>
+{%- for post in collections.postsByDate | head(20) %}
+  <item>
+    <title>{{ post.data.title | escape }}</title>
+    <link>{{ post.url | absUrl(site) }}</link>
+    <guid>{{ post.url | absUrl(site) }}</guid>
+    <pubDate>{{ post.date.toUTCString() }}</pubDate>
+    <description>{{ (post.data.description or post.data.summary) | escape }}</description>
+  </item>
+{%- endfor %}
+</channel>
+</rss>
